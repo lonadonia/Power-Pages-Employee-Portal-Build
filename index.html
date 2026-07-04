@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--
+    ============================================================
+    Contoso Employee Portal — Frontend-only MVP
+    ============================================================
+    This build is a static HTML/CSS/vanilla-JS preview. There is
+    NO backend. All data is mocked (assets/js/data.js) and user
+    actions persist to localStorage only.
+
+    Future integration points (search the codebase for these tags):
+      TODO(EntraID)       — Azure AD / Microsoft Entra ID sign-in via MSAL.js   (assets/js/app.js)
+      TODO(Dataverse)     — Requests / employees / balances via Dataverse Web API (assets/js/data.js)
+      TODO(SharePoint)    — Document libraries via Microsoft Graph               (assets/js/documents.js)
+      TODO(PowerAutomate) — Approval flows triggered on submit/approve/reject    (assets/js/forms.js)
+      TODO(PowerPages)    — Web Roles / Table Permissions for role security      (assets/js/data.js)
+
+    The in-app "Admin Guide" page (sign in as Admin) documents all of
+    the above plus a handoff-video checklist.
+    ============================================================
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contoso Employee Portal — HR self-service MVP preview">
+  <title>Contoso Employee Portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1' y='1' width='8.5' height='8.5' rx='1.5' fill='%230f6cbd'/%3E%3Crect x='10.5' y='1' width='8.5' height='8.5' rx='1.5' fill='%234f9ed9'/%3E%3Crect x='1' y='10.5' width='8.5' height='8.5' rx='1.5' fill='%232f86c8'/%3E%3Crect x='10.5' y='10.5' width='8.5' height='8.5' rx='1.5' fill='%238ec2e7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- The whole app renders into this root -->
+  <div id="app"></div>
+
+  <!-- Toast notifications (screen-reader friendly live region) -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <noscript>
+    <div style="max-width:32rem;margin:4rem auto;font-family:'Segoe UI',sans-serif;text-align:center;">
+      <h1>Contoso Employee Portal</h1>
+      <p>This preview requires JavaScript. Please enable JavaScript and reload the page.</p>
+    </div>
+  </noscript>
+
+  <!-- Load order matters: data → app shell → views -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/documents.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>
